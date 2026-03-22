@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"
+                 xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="Footsteps.a1b2c3d4-e5f6-7890-abcd-ef1234567890" Version="1.0.0" Language="en-US"
+              Publisher="YourName" />
+    <DisplayName>Footsteps</DisplayName>
+    <Description xml:space="preserve">View the full version history of stored procedures, views, and user-defined functions in SSMS 20. Compare any two versions side-by-side with a smart diff that ignores purely blank-line differences.</Description>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.SqlServer.Management.Ssms.20" Version="[20.0,21.0)" />
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual"
+                Version="[4.8,)" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%"
+           Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="%CurrentProject%"
+           Path="|%CurrentProject%|" />
+  </Assets>
+</PackageManifest>

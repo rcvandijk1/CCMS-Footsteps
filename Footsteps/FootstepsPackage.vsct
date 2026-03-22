@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable"
+              xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="guidFootstepsPackage">
+
+    <Groups>
+      <Group guid="guidFootstepsCmdSet" id="FootstepsToolsGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="guidFootstepsCmdSet" id="ViewHistoryCommandId" priority="0x0100" type="Button">
+        <Parent guid="guidFootstepsCmdSet" id="FootstepsToolsGroup" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <Strings>
+          <ButtonText>Footsteps — View History</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="guidFootstepsPackage" value="{a1b2c3d4-e5f6-7890-abcd-ef1234567890}" />
+
+    <GuidSymbol name="guidFootstepsCmdSet" value="{b2c3d4e5-f6a7-8901-bcde-f12345678901}">
+      <IDSymbol name="FootstepsToolsGroup" value="0x1020" />
+      <IDSymbol name="ViewHistoryCommandId" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+
+  <!--
+    NOTE: To add a genuine Object Explorer right-click context menu entry, you need
+    the internal SSMS OE node GUIDs. These are not publicly documented but can be
+    discovered by examining SSMS SDK sample projects or using a VSIX spy tool.
+
+    Once you have the correct OE context menu GUID, add a new <Group> with that
+    GUID as its parent, and move the Button into that group. For example:
+
+    <Group guid="guidFootstepsCmdSet" id="FootstepsOEGroup" priority="0x0600">
+      <Parent guid="guidOEContextMenu" id="IDM_OE_STOREDPROCEDURE" />
+    </Group>
+
+    Replace guidOEContextMenu and IDM_OE_STOREDPROCEDURE with the actual GUIDs
+    found in the SSMS extensibility samples.
+  -->
+
+</CommandTable>

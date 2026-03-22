@@ -1,0 +1,94 @@
+<Window x:Class="Footsteps.UI.VersionListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Footsteps — Version History"
+        Width="750" Height="550"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E1E">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" x:Name="HeaderText"
+                   Foreground="#D4D4D4"
+                   FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+                   Margin="0,0,0,4" />
+
+        <!-- Sub-header -->
+        <TextBlock Grid.Row="1"
+                   Text="Ctrl+Click to select exactly 2 versions, then Compare"
+                   Foreground="#808080"
+                   FontFamily="Consolas" FontSize="11"
+                   Margin="0,0,0,12" />
+
+        <!-- Version List -->
+        <ListBox Grid.Row="2" x:Name="VersionList"
+                 SelectionMode="Multiple"
+                 Background="#1E1E1E"
+                 BorderBrush="#3C3C3C"
+                 FontFamily="Consolas" FontSize="12"
+                 SelectionChanged="VersionList_SelectionChanged">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Foreground" Value="#D4D4D4" />
+                    <Setter Property="Padding" Value="8,6" />
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#094771" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding TimestampDisplay}" Foreground="#9CDCFE"
+                                   FontFamily="Consolas" FontSize="12" Width="170" />
+                        <TextBlock Text="{Binding ChangedBy}" Foreground="#CE9178"
+                                   FontFamily="Consolas" FontSize="12" Width="200" />
+                        <TextBlock Text="{Binding ObjectType}" Foreground="#4EC9B0"
+                                   FontFamily="Consolas" FontSize="12" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" x:Name="SelectionHint"
+                       Text="Select 2 versions to compare"
+                       Foreground="#808080"
+                       FontFamily="Consolas" FontSize="11"
+                       VerticalAlignment="Center" />
+
+            <Button Grid.Column="1" x:Name="CompareButton"
+                    Content="Compare"
+                    Width="100" Height="30"
+                    Background="#0E639C" Foreground="White"
+                    BorderThickness="0"
+                    FontFamily="Consolas" FontSize="12"
+                    IsEnabled="False"
+                    Margin="0,0,8,0"
+                    Click="CompareButton_Click" />
+
+            <Button Grid.Column="2" Content="Close"
+                    Width="100" Height="30"
+                    Background="#3C3C3C" Foreground="#D4D4D4"
+                    BorderThickness="0"
+                    FontFamily="Consolas" FontSize="12"
+                    Click="CloseButton_Click" />
+        </Grid>
+    </Grid>
+</Window>
